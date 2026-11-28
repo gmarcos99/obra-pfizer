@@ -1,6 +1,6 @@
 // Service worker: permite instalar la app y abrirla aunque falle la conexión.
 // Siempre intenta traer la versión nueva primero; los datos de Supabase no se guardan acá.
-const CACHE = 'obra-v2';
+const CACHE = 'obra-v3';
 const SHELL = ['./', 'index.html', 'app.js', 'config.js', 'lib/supabase.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -67,6 +67,8 @@ details.card summary{font-size:17px;font-weight:800;cursor:pointer;min-height:28
 .br{margin:10px 0}
 .br div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:15px}
 .br span{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.br div:first-child>span:first-child{white-space:normal}
+.br div:first-child>span:last-child{flex:none}
 .bar{height:10px;background:var(--tile);border-radius:5px;margin-top:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue);border-radius:5px}
 .tl{position:relative;height:14px;background:var(--tile);border-radius:7px;margin:26px 0 6px}
@@ -89,7 +91,7 @@ textarea{resize:vertical}
 .btn.wide{width:100%;margin-top:16px}
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .row2 .btn{flex:1 1 160px}
-.flt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .flt input{grid-column:1/-1}
 .flt select,.flt input{margin-top:0}
 .cnt{font-size:14px;color:var(--mut);margin:12px 0 2px}
@@ -209,7 +211,32 @@ body.out main{padding-bottom:40px}
 .steps li{margin:8px 0}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:20;max-width:90%;text-align:center}
 #toast[hidden]{display:none}
-@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}.flt{grid-template-columns:repeat(2,minmax(0,1fr))}.flt select:last-child{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rbar{grid-template-columns:minmax(0,1fr)}.ficha{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:5px 4px}}
+.g2 .full{grid-column:1/-1}
+.tile.add{background:none;border:2px dashed var(--soft);color:var(--blue);font-size:24px;font-weight:600}
+.mk.al{border-radius:4px}
+.mk.dv,.mk.dv.cur,.mk.dv.ok,.mk.dv.blo{background:transparent;border-color:transparent;box-shadow:none;font-size:11px}
+.mk.dv::before{content:'';position:absolute;inset:4px;z-index:-1;transform:rotate(45deg);border:2px solid var(--blue);border-radius:3px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mk.dv.cur::before{background:#cfe0ff}
+.mk.dv.ok::before{background:var(--blue)}
+.mk.dv.blo::before{background:var(--red);border-color:var(--red)}
+.mk.pend{border-color:#e07000;background:#fff1de;color:#8a4300;z-index:3;outline:3px solid rgba(224,112,0,.35);outline-offset:1px}
+.mk.dv.pend{background:transparent;color:#8a4300;outline:0}
+.mk.dv.pend::before{border-color:#e07000;background:#fff1de}
+.placing .pzi{cursor:crosshair}
+.placing .mk:not(.pend){opacity:.55}
+.placebar{position:sticky;top:0;z-index:4;background:color-mix(in srgb,#e07000 10%,var(--bg));border:1px solid #e07000;border-radius:12px;padding:10px 12px;margin:4px 0 6px}
+.placebar p{margin:0;font-size:15px}
+.placebar .row2{margin-top:8px}
+.crop{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:8px}
+.crop img,.ficha .crop img{position:absolute;max-width:none;height:auto;display:block;aspect-ratio:auto;object-fit:fill;border-radius:0;background:none}
+.crop .ph{position:absolute;inset:0;min-height:0;border-radius:0}
+.crop .mk{cursor:default}
+.rfig .mk.dv{font-size:10px}
+.rfig .mk.dv::before{inset:3px;border-width:1.5px}
+.legend i.lc{background:#fff;border:2px solid var(--blue);border-radius:50%}
+.legend i.lc.sq{border-radius:2px}
+.legend i.lc.dm{border-radius:2px;transform:rotate(45deg) scale(.8)}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}.flt{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rbar{grid-template-columns:minmax(0,1fr)}.ficha{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:5px 4px}}
 @media(prefers-reduced-motion:no-preference){.tile{transition:background-color .4s}.mk.hl{animation:pul 1.2s ease-in-out 3}}
 @keyframes pul{50%{outline-offset:6px}}
 </style>
