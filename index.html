@@ -21,7 +21,7 @@
    COLOUR white / night #0a1122 ground, Mobisond blue #0b57d0 leading, navy #0a2558 header band, red #d93636 only for blocked
    TYPE Schibsted Grotesk 800 for figures and titles, Schibsted Grotesk for text
    LAYOUT phone: header band, one column, fixed bottom tabs; laptop: same app centred at 760px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1122);--ink:light-dark(#0c1526,#e8eefc);--mut:light-dark(#4a5670,#a3b3d2);--line:light-dark(#dde3ee,#22304d);--card:light-dark(#f3f6fb,#111b33);--blue:#0b57d0;--soft:light-dark(#9dbcf2,#3d64b0);--tile:light-dark(#e3e9f3,#18243f);--navy:#0a2558;--red:#d93636;--ff:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1122);--ink:light-dark(#0c1526,#e8eefc);--mut:light-dark(#4a5670,#a3b3d2);--line:light-dark(#dde3ee,#22304d);--card:light-dark(#f3f6fb,#111b33);--blue:#0b57d0;--soft:light-dark(#9dbcf2,#3d64b0);--tile:light-dark(#e3e9f3,#18243f);--navy:#0a2558;--red:#d93636;--vio:#7c3aed;--vtile:light-dark(#ece4fd,#2a1f4d);--ff:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -212,6 +212,16 @@ body.out main{padding-bottom:40px}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:20;max-width:90%;text-align:center}
 #toast[hidden]{display:none}
 .g2 .full{grid-column:1/-1}
+.tile.ad{background:color-mix(in srgb,var(--vio) var(--p),var(--vtile));color:light-dark(#4c1d95,#e9ddff)}
+.tile.ad.hi,.tile.ad.ok{color:#fff}
+.tile.ad.ok{background:var(--vio)}
+.tile.ad.blo{background:var(--red);color:#fff}
+.mk.ad{border-color:var(--vio);color:var(--vio)}
+.mk.ad.cur{background:#e2d4fd}
+.mk.ad.ok{background:var(--vio);color:#fff}
+.mk.ad.blo{background:var(--red);border-color:var(--red);color:#fff}
+.mk.ad.pend{border-color:#e07000;background:#fff1de;color:#8a4300}
+.tag.ad{background:var(--vio)}
 .tile.add{background:none;border:2px dashed var(--soft);color:var(--blue);font-size:24px;font-weight:600}
 .mk.al{border-radius:4px}
 .mk.dv,.mk.dv.cur,.mk.dv.ok,.mk.dv.blo{background:transparent;border-color:transparent;box-shadow:none;font-size:11px}
