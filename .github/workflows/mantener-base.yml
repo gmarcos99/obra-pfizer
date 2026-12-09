@@ -1,0 +1,42 @@
+# Consulta la base de Supabase cada 3 días para que el plan gratis no la pause por inactividad.
+# Si la base no responde, la ejecución falla y GitHub te avisa por mail.
+name: Mantener la base activa
+
+on:
+  schedule:
+    - cron: '17 12 */3 * *'   # cada 3 días a las 9:17 de Argentina (12:17 UTC)
+  workflow_dispatch:           # permite correrla a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar la base
+        run: |
+          node -e '
+            globalThis.window = {};
+            eval(require("fs").readFileSync("config.js", "utf8"));
+            const { url, key } = window.OBRA_CFG;
+            (async () => {
+              for (let i = 1; i <= 3; i++) {
+                try {
+                  const r = await fetch(url + "/rest/v1/rpc/hay_admin", {
+                    method: "POST",
+                    headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+                    body: "{}"
+                  });
+                  const t = await r.text();
+                  console.log("Intento " + i + ": HTTP " + r.status + " " + t.slice(0, 200));
+                  if (r.ok) { console.log("Base activa."); return; }
+                } catch (e) { console.log("Intento " + i + ": " + e.message); }
+                if (i < 3) await new Promise(s => setTimeout(s, 20000));
+              }
+              console.log("La base no respondió. Si está pausada, reactivala desde el panel de Supabase.");
+              process.exit(1);
+            })();
+          '
