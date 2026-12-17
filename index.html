@@ -138,7 +138,9 @@ textarea{resize:vertical}
 #sheet[hidden]{display:none}
 .sh{background:var(--bg);width:100%;max-width:760px;max-height:92%;overflow:auto;border-radius:16px 16px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .sh h4{font-size:17px;font-weight:800;margin:26px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
-.shh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.shh{display:flex;justify-content:flex-start;align-items:flex-start;gap:12px}
+.shh>div{flex:1;min-width:0}
+.x.back{display:inline-flex;align-items:center;justify-content:center;padding:0}
 .shh h3{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .shh p{margin:4px 0 0;color:var(--mut);font-size:14px}
 .x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;flex:none}
@@ -239,6 +241,16 @@ body.out main{padding-bottom:40px}
 .rfig.full .mk.pdp::after{inset:-3px;border-width:1px}
 .rfig.full .clb{min-width:18px;height:14px;font-size:9px;line-height:11px;padding:0 3px}
 .tag.rel{background:#0f8a5f}
+.tcard{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tcard .tic{flex:none;width:44px;height:44px;border-radius:10px;background:var(--bg);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.tcard .tic svg{width:36px;height:36px}
+.tcard b{font-size:18px}
+.tcard p b{font-size:inherit}
+.tcard small{color:var(--mut);font-size:13px}
+.tcard p{margin:4px 0 0;font-size:14px;line-height:1.4}
+.tag.tp{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.shf{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:24px calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-24px - env(safe-area-inset-bottom,0px));padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:2}
+.shf .btn{width:100%}
 .pdpcard{border-color:#00a9c9;margin-bottom:18px}
 .capa{display:flex;gap:6px;margin-top:10px}
 .capa button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--ff);cursor:pointer}
@@ -323,6 +335,6 @@ span.clb{cursor:default}
 <div id="toast" hidden role="status"></div>
 <script src="lib/supabase.js"></script>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
